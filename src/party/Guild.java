@@ -21,9 +21,13 @@ public class Guild {
 
     @Override
     public String toString() {
-        return "Guild{" +
-                "guildName='" + guildName + '\'' +
-                ", adventurers=" + adventurers +
-                '}';
+        StringBuilder sb = new StringBuilder();
+        sb.append(guildName);
+        sb.append(": \n");
+        for (Adventurer adventurer : adventurers){
+            sb.append(adventurer);
+            sb.append("\n");
+        }
+        return sb.toString();
     }
 }

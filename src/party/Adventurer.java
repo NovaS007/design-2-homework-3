@@ -9,10 +9,10 @@ public class Adventurer {
     private String name;
     private int age;
     private Roles role;
-    private double goldEarned;
+    private int goldEarned;
     List<Skills> skills;
 
-    public Adventurer(String name, int age, Roles role, double goldEarned, List<Skills>skills) {
+    public Adventurer(String name, int age, Roles role, int goldEarned, List<Skills> skills) {
         this.name = name;
         this.age = age;
         this.role = role;
@@ -36,22 +36,32 @@ public class Adventurer {
         return goldEarned;
     }
 
+    public void setGoldEarned(int goldEarned) {
+        this.goldEarned = goldEarned;
+    }
+
     public List<Skills> getSkills() {
         return skills;
     }
 
-    public boolean hasSkill(Skills desiredSkill){
+    public boolean hasSkill(Skills desiredSkill) {
         return this.skills.contains(desiredSkill);
     }
 
     @Override
     public String toString() {
-        return "Adventurer{" +
-                "name='" + name + '\'' +
-                ", age=" + age +
-                ", role=" + role +
-                ", goldEarned=" + goldEarned +
-                ", skills=" + skills +
-                '}';
+        StringBuilder sb = new StringBuilder();
+        sb.append("This is the adventurer ").append(name).append(".\n")
+                .append("They are ").append(age).append(" years old.\n")
+                .append("Their role is a ").append(role).append(".\n")
+                .append("They have ").append(goldEarned).append("g.\n")
+                .append("They have the following skills:\n");
+
+        for (Skills skill : skills) {
+            sb.append("- ").append(skill).append("\n");
+        }
+
+        return sb.toString();
     }
 }
+
