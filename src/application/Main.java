@@ -1,6 +1,6 @@
 package application;
 
-import static application.groupingmethods.*;
+import static application.StreamingMethods.*;
 
 import adventurerattributes.Roles;
 import adventurerattributes.Skills;
@@ -66,7 +66,7 @@ public class Main {
         System.out.println(filterSkill(guilds, Skills.HEALING) + "\n");
         System.out.println(groupedRoles(guilds) + "\n");
         System.out.println(hasMostSkills(guilds) + "\n");
-        System.out.println(numProfecient(guilds) + "\n");
+        System.out.println(numProficient(guilds) + "\n");
         System.out.println(averageAge(guilds) + "\n");
         System.out.println(bonusGoldEvent(guilds));
     }

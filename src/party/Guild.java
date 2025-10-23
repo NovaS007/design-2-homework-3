@@ -15,8 +15,17 @@ public class Guild {
         return guildName;
     }
 
+    public void setGuildName(String guildName) {
+        if (!guildName.isEmpty())
+            this.guildName = guildName;
+    }
+
     public List<Adventurer> getAdventurers() {
         return adventurers;
+    }
+
+    public void setAdventurers(List<Adventurer> adventurers) {
+        this.adventurers = adventurers;
     }
 
     @Override

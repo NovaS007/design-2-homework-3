@@ -24,12 +24,26 @@ public class Adventurer {
         return name;
     }
 
+    public void setName(String name) {
+        if (!name.isEmpty())
+            this.name = name;
+    }
+
     public int getAge() {
         return age;
     }
 
+    public void setAge(int age) {
+        if (age >= 0)
+            this.age = age;
+    }
+
     public Roles getRole() {
         return role;
+    }
+
+    public void setRole(Roles role) {
+        this.role = role;
     }
 
     public double getGoldEarned() {
@@ -40,12 +54,16 @@ public class Adventurer {
         this.goldEarned = goldEarned;
     }
 
-    public List<Skills> getSkills() {
+    public List<Skills> getAllSkills() {
         return skills;
     }
 
-    public boolean hasSkill(Skills desiredSkill) {
+    public boolean getASkill(Skills desiredSkill) {
         return this.skills.contains(desiredSkill);
+    }
+
+    public void setSkills(List<Skills> skills) {
+        this.skills = skills;
     }
 
     @Override

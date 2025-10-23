@@ -11,11 +11,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class groupingmethods {
+public class StreamingMethods {
     public static List<Adventurer> filterSkill(List<Guild> guildList, Skills filteredSkill) {
         return guildList.stream()
                 .flatMap(g -> g.getAdventurers().stream())
-                .filter(a -> a.hasSkill(filteredSkill))
+                .filter(a -> a.getASkill(filteredSkill))
                 .collect(Collectors.toList());
     }
 
@@ -28,7 +28,7 @@ public class groupingmethods {
     public static Optional<Adventurer> hasMostSkills(List<Guild> guildList) {
         return guildList.stream()
                 .flatMap(g -> g.getAdventurers().stream())
-                .max(Comparator.comparingInt(a -> a.getSkills().size()));
+                .max(Comparator.comparingInt(a -> a.getAllSkills().size()));
     }
 
     public static Map<String, Double> averageAge(List<Guild> guildList) {
@@ -40,10 +40,10 @@ public class groupingmethods {
 
     }
 
-    public static Map<Skills, Integer> numProfecient(List<Guild> guildList) {
+    public static Map<Skills, Integer> numProficient(List<Guild> guildList) {
         return guildList.stream()
                 .flatMap(g -> g.getAdventurers().stream())
-                .flatMap(a -> a.getSkills().stream())
+                .flatMap(a -> a.getAllSkills().stream())
                 .collect(Collectors.toMap(
                         skills -> skills,
                         skill -> 1,
