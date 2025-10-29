@@ -2,69 +2,105 @@ package application;
 
 import adventurerattributes.Roles;
 import adventurerattributes.Skills;
-import party.Adventurer;
-import party.Guild;
-
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import party.*;
+import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * A class containing static methods that utilize Java Streams to process lists of Guild and Adventurer objects.
+ */
 public class StreamingMethods {
-    public static List<Adventurer> filterSkill(List<Guild> guildList, Skills filteredSkill) {
+    /**
+     * Filters adventurers by a specific skill.
+     *
+     * @param guildList     List of Guild objects to search through.
+     * @param filteredSkill The skill to filter adventurers by.
+     * @return A list of Adventurer objects that possess the specified skill.
+     */
+    public static List<Adventurer> filterBySkill(List<Guild> guildList, Skills filteredSkill) {
         return guildList.stream()
                 .flatMap(g -> g.getAdventurers().stream())
                 .filter(a -> a.getASkill(filteredSkill))
                 .collect(Collectors.toList());
     }
 
-    public static Map<Roles, List<Adventurer>> groupedRoles(List<Guild> guildList) {
+    /**
+     * Groups adventurers by their roles.
+     *
+     * @param guildList List of Guild objects to process.
+     * @return A map where the keys are Roles and the values are lists of Adventurer objects with that role.
+     */
+    public static Map<Roles, List<Adventurer>> groupByRoles(List<Guild> guildList) {
         return guildList.stream()
                 .flatMap(g -> g.getAdventurers().stream())
                 .collect(Collectors.groupingBy(Adventurer::getRole));
     }
 
-    public static Optional<Adventurer> hasMostSkills(List<Guild> guildList) {
+
+    /**
+     * Finds adventurers with the most skills.
+     *
+     * @param guildList List of Guild objects to search through.
+     * @return A list of Adventurer objects that have the highest number of skills.
+     */
+    public static List<Adventurer> hasMostSkills(List<Guild> guildList) {
+        int maxNumber = guildList.stream()
+                .flatMap(g -> g.getAdventurers().stream())
+                .mapToInt(a -> a.getAllSkills().size())
+                .max()
+                .orElse(0); //Prevents a NullPointerException from occurring because max may not return a value
+
         return guildList.stream()
                 .flatMap(g -> g.getAdventurers().stream())
-                .max(Comparator.comparingInt(a -> a.getAllSkills().size()));
+                .filter(adventurer -> adventurer.getAllSkills().size() == maxNumber)
+                .toList();
     }
 
-    public static Map<String, Double> averageAge(List<Guild> guildList) {
+    /**
+     * Groups guilds by the average age of their adventurers in descending order.
+     *
+     * @param guildList List of Guild objects to process.
+     * @return A list of Guild objects sorted by the average age of their adventurers in descending order.
+     */
+    public static List<Guild> groupByAverageAge(List<Guild> guildList) {
         return guildList.stream()
-                .collect(Collectors.toMap(
-                        Guild::getGuildName,
-                        g -> g.getAdventurers().stream().
-                                collect(Collectors.averagingDouble(Adventurer::getAge))));
-
+                .sorted(Comparator.comparingDouble(g -> g.getAdventurers().stream()
+                        .collect(Collectors.averagingDouble(Adventurer::getAge))))
+                .toList().reversed();
     }
 
-    public static Map<Skills, Integer> numProficient(List<Guild> guildList) {
+    /**
+     * Counts the number of adventurers proficient in each skill.
+     *
+     * @param guildList List of Guild objects to process.
+     * @return A map where the keys are Skills and the values are the counts of adventurers proficient in those skills.
+     */
+    public static Map<Skills, Long> numProficientUsersOfSkill(List<Guild> guildList) {
         return guildList.stream()
                 .flatMap(g -> g.getAdventurers().stream())
                 .flatMap(a -> a.getAllSkills().stream())
-                .collect(Collectors.toMap(
-                        skills -> skills,
-                        skill -> 1,
-                        Integer::sum
-                ));
+                .collect(Collectors.groupingBy(skills -> skills, //Determines the keys
+                        Collectors.counting())); //Determines value
     }
 
+    /**
+     * Increases the gold earned by adventurers who have earned less than 1000 gold by 20%.
+     *
+     * @param guildList List of Guild objects to process.
+     * @return A list of all Adventurer objects after the gold increase.
+     */
     public static List<Adventurer> bonusGoldEvent(List<Guild> guildList) {
-        Map<Boolean, List<Adventurer>> groupedByGold = guildList.stream()
+        List<Adventurer> eligibleAdventurers = guildList.stream()
                 .flatMap(g -> g.getAdventurers().stream())
-                .collect(Collectors.groupingBy(a -> a.getGoldEarned() < 1000));
+                .filter(a -> a.getGoldEarned() < 1000)
+                .map(a -> {
+                    a.setGoldEarned(a.getGoldEarned() * 1.2);
+                    return a;}
+                )
+                .toList();
 
-        List<Adventurer> lowGold = groupedByGold.get(true);
-
-        if (lowGold != null) {
-            for (Adventurer adventurer : lowGold)
-                adventurer.setGoldEarned((int) (adventurer.getGoldEarned() * 1.40));
-        }
-
-        return groupedByGold.values().stream()
-                .flatMap(List::stream)
-                .collect(Collectors.toList());
+        return guildList.stream()
+                .flatMap(g -> g.getAdventurers().stream())
+                .toList();
     }
 }

@@ -1,5 +1,8 @@
 package adventurerattributes;
 
+/**
+ * An enumeration representing various skills that an adventurer can possess.
+ */
 public enum Skills {
     SWORDSMANSHIP,
     ARCHERY,
@@ -10,5 +13,5 @@ public enum Skills {
     NECROMANCY,
     BLACKSMITHING,
     RUNECRAFTING,
-    MEMECRAFTING;
+    MEMECRAFTING
 }
